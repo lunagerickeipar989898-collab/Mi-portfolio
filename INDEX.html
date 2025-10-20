@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Animación compu</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    
+    <video class="compu" autoplay muted playsinline>
+      <source src="videos/a.mp4" type="video/mp4">
+    </video>
+
+    
+    <img src="img/B03.png" alt="Compu Roja" class="compu-hover" />
+
+    
+    <div class="luna-container">
+      <img src="img/lunablanca.png" alt="Luna Blanca" class="luna luna-blanca" />
+      <img src="img/lunaroja.png" alt="Luna Roja" class="luna luna-roja" />
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const lunaContainer = document.querySelector(".luna-container");
+      const video = document.querySelector(".compu");
+      const compuHover = document.querySelector(".compu-hover");
+
+      
+      setTimeout(() => {
+        lunaContainer.style.opacity = 1;
+        lunaContainer.style.pointerEvents = "auto";
+      }, 16000);
+
+      
+      lunaContainer.addEventListener("mouseenter", () => {
+        video.style.opacity = 0;
+        compuHover.style.opacity = 1;
+        video.pause();
+      });
+
+      
+      lunaContainer.addEventListener("mouseleave", () => {
+        setTimeout(() => {
+          compuHover.style.opacity = 0;
+          video.style.opacity = 1;
+          video.play();
+        }, 1000);
+      });
+
+      
+      lunaContainer.addEventListener("click", () => {
+        window.location.href = "main.html";
+      });
+    });
+  
+    video.addEventListener("ended", () => {
+      video.pause();
+      video.currentTime = video.duration; // se queda en el último frame
+    });
+ 
+</script>
+</body>
+</html>

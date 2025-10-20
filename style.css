@@ -1,0 +1,102 @@
+body {
+  margin: 0;
+  background-color: #000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  font-size: 16px;
+
+  
+  cursor: url('img/mariposa1.png') 0 0, auto;
+}
+
+
+
+.container {
+  width: 80vw;
+  max-width: 50rem;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+
+.compu {
+  width: 70rem;
+  height: auto;
+  display: block;
+  object-fit: contain;
+  transform: scale(1.2);
+  transition: opacity 1s ease;
+  z-index: 1;
+}
+
+
+.compu-hover {
+  position: absolute;
+  width: 70rem;
+  height: auto;
+  object-fit: contain;
+  transform: scale(1.2);
+  opacity: 0;
+  transition: opacity 1.5s ease;
+  z-index: 2;
+  animation: hueShift 8s infinite linear;
+}
+
+
+.luna-container {
+  position: absolute;
+  top: 25%;
+  left: 51%;
+  transform: translate(-50%, -50%);
+  width: 8rem;
+  height: 8rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 1s ease;
+  cursor: url('img/mariposa2.png') 0 0, pointer;
+  animation: flotar 4s ease-in-out infinite;
+  z-index: 3;
+}
+
+
+
+.luna {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: opacity 0.6s ease;
+}
+
+
+.luna-blanca { opacity: 1; }
+
+
+.luna-roja {
+  opacity: 0;
+  filter: hue-rotate(0deg);
+}
+
+
+.luna-container:hover .luna-blanca { opacity: 0; }
+.luna-container:hover .luna-roja {
+  opacity: 1;
+  animation: hueShift 5s infinite linear;
+}
+
+
+@keyframes hueShift {
+  0% { filter: hue-rotate(0deg); }
+  50% { filter: hue-rotate(180deg); }
+  100% { filter: hue-rotate(360deg); }
+}
+
+@keyframes flotar {
+  0% { transform: translate(-50%, -50%) translateY(0); }
+  50% { transform: translate(-50%, -50%) translateY(-0.5rem); }
+  100% { transform: translate(-50%, -50%) translateY(0); }
+}
